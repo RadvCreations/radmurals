@@ -426,6 +426,36 @@ ul { margin: 0; padding: 0; list-style: none; }
 .products .product:nth-child(4n+3) .btn { background: var(--c4); color: var(--paper-alt); }
 .products .product:nth-child(4n+4) .btn { background: var(--c5); }
 
+/* Photo arrows on merch cards (added by initProductGallery in site.js).
+   Only cards with a .product__media wrapper get these; other cards
+   keep the square crop above. */
+.product__media { position: relative; }
+.product__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  padding: 0 0 0.15em;
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  background: var(--c2);
+  color: var(--ink);
+  font-family: var(--caps);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.product__arrow--prev { left: 0.5rem; }
+.product__arrow--next { right: 0.5rem; }
+.product__arrow:hover  { transform: translate(1px, calc(-50% + 1px)); box-shadow: 1px 1px 0 var(--ink); }
+.product__arrow:active { transform: translate(2px, calc(-50% + 2px)); box-shadow: 0 0 0 var(--ink); }
+
 /* ============================================================
    ABOUT
    ============================================================ */

@@ -211,10 +211,55 @@
     if (link) link.setAttribute("aria-current", "page");
   }
 
+  /* ---------- Merch image arrows ----------
+     Give a product image data-images="front.png, back.png" (any number)
+     inside a .product__media wrapper. The arrows and swipe are added here,
+     so cards with one image stay plain. */
+  function initProductGallery() {
+    document.querySelectorAll(".product__media img[data-images]").forEach(function (img) {
+      var list = img.dataset.images.split(",")
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      if (list.length < 2) return;
+
+      var wrap = img.parentElement;
+      var baseAlt = img.alt;
+      var index = 0;
+
+      list.slice(1).forEach(function (src) { new Image().src = src; }); // preload
+
+      function show(i) {
+        index = (i + list.length) % list.length;
+        img.src = list[index];
+        img.alt = baseAlt + " (" + (index + 1) + " of " + list.length + ")";
+      }
+
+      ["prev", "next"].forEach(function (dir) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "product__arrow product__arrow--" + dir;
+        b.setAttribute("aria-label", dir === "prev" ? "Previous photo" : "Next photo");
+        b.innerHTML = dir === "prev" ? "&lsaquo;" : "&rsaquo;";
+        b.addEventListener("click", function () { show(index + (dir === "prev" ? -1 : 1)); });
+        wrap.appendChild(b);
+      });
+
+      var touchX = null;
+      wrap.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+      wrap.addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+        touchX = null;
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initCurrentNav();
     initReveal();
     initFilters();
     initLightbox();
+    initProductGallery();
   });
 })();
